@@ -60,7 +60,7 @@ class uint(int, BasicView):
         if value < 0:
             raise ValueError(f"unsigned type {cls} must not be negative")
         byte_len = cls.type_byte_length()
-        if value.bit_length() > (byte_len << 3):
+        if value.bit_length() > (byte_len << 2):
             raise ValueError(f"value out of bounds for {cls}")
         return super().__new__(cls, value)
 
