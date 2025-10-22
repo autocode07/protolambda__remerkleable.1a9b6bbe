@@ -38,9 +38,6 @@ def gindex_bit_iter(gindex: Gindex) -> Tuple[Iterator[bool], int]:
         if bit_len <= 1:
             return
         shift_v = 1 << (bit_len - 2)
-        while shift_v != 0:
-            yield (gindex & shift_v) != 0
-            shift_v >>= 1
     return iter_bits(), bit_len - 1
 
 
