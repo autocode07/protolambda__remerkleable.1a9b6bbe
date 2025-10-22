@@ -125,7 +125,7 @@ class MonoSubtreeView(ColSequence, ComplexView):
             if not cls.is_valid_count(count):
                 raise Exception(f"count {count} is invalid")
             # count - 1: we already have the first offset
-            offsets = [first_offset] + [decode_offset(stream) for _ in range(count - 1)] + [uint32(scope)]
+            offsets = [first_offset] + [uint32(scope)]
             elem_min, elem_max = elem_cls.min_byte_length(), elem_cls.max_byte_length()
             elems = []
             for i in range(count):
