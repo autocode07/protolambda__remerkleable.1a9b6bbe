@@ -84,10 +84,30 @@ class BitsView(BackedView, ColSequence):
             self.set(k, v)
 
     def encode_bytes(self) -> bytes:
-        stream = io.BytesIO()
-        self.serialize(stream)
-        stream.seek(0)
-        return stream.read()
+        """TODO: Implement this function"""
+        bitlen = self.length()
+        if bitlen == 0:
+            return b""
+    
+        chunk_count = (bitlen + 255) // 256  # number of 256-bit chunks needed
+        byte_len = (bitlen + 7) // 8  # total bytes needed
+        tree_depth = self.tree_depth()
+    
+        result = bytearray()
+    
+        # Handle full chunks (32 bytes each)
+        full_chunks_count = max(0, chunk_count - 1)
+        for chunk_index in range(full_chunks_count):
+            chunk = self.get_backing().getter(to_gindex(chunk_index, tree_depth))
+            result.extend(chunk.root)
+    
+        # Handle the last chunk (may be partial)
+        if chunk_count > 0:
+            last_chunk = self.get_backing().getter(to_gindex(chunk_count - 1, tree_depth))
+            last_chunk_bytes_count = byte_len - (full_chunks_count * 32)
+            result.extend(last_chunk.root[:last_chunk_bytes_count])
+    
+        return bytes(result)
 
     @classmethod
     def decode_bytes(cls: Type[V], bytez: bytes) -> V:

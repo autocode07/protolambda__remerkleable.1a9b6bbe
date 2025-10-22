@@ -424,7 +424,15 @@ class List(MonoSubtreeView):
 
     @classmethod
     def contents_depth(cls) -> int:
-        raise NotImplementedError
+        if cls.is_packed():
+            elem_type = cls.element_cls()
+            if isinstance(elem_type, BasicTypeDef):
+                elems_per_chunk = 32 // elem_type.type_byte_length()
+                return get_depth((cls.limit() + elems_per_chunk - 1) // elems_per_chunk)
+            else:
+                raise Exception("cannot have a packed element that is not a basic type")
+        else:
+            return get_depth(cls.limit())
 
     @classmethod
     def tree_depth(cls) -> int:
