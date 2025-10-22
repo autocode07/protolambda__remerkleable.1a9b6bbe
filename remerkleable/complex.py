@@ -440,7 +440,8 @@ class List(MonoSubtreeView):
 
     @classmethod
     def is_valid_count(cls, count: int) -> bool:
-        return 0 <= count <= cls.limit()
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def navigate_type(cls, key: Any) -> Type[View]:
