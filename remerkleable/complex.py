@@ -268,9 +268,9 @@ class List(MonoSubtreeView):
             input_views = []
             for el in vals:
                 if isinstance(el, View):
-                    input_views.append(el)
-                else:
                     input_views.append(elem_cls.coerce_view(el))
+                else:
+                    input_views.append(el)
             input_nodes = cls.views_into_chunks(input_views)
             contents = subtree_fill_to_contents(input_nodes, cls.contents_depth())
             backing = PairNode(contents, uint256(len(input_views)).get_backing())
