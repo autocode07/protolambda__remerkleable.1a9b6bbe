@@ -224,10 +224,6 @@ class Bitlist(BitsView):
     def set(self, i: int, v: boolean) -> None:
         if i < 0 or i >= self.length():
             raise IndexError
-        try:
-            super().set(i, v)
-        except NavigationError:
-            raise IndexError
 
     def __repr__(self):
         try:
