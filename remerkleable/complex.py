@@ -875,8 +875,13 @@ class Container(ComplexView):
         return to_gindex(field_index, cls.tree_depth())
 
     @classmethod
+    @classmethod
     def navigate_type(cls, key: Any) -> Type[View]:
-        return cls.fields()[key]
+        """TODO: Implement this function"""
+        try:
+            return cls.fields()[key]
+        except KeyError:
+            raise KeyError
 
     def navigate_view(self, key: Any) -> View:
         return self.__getattr__(key)
