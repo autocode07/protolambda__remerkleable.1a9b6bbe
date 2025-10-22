@@ -84,10 +84,7 @@ class Node(Protocol):
         node = self
         bit_iter, _ = gindex_bit_iter(target)
         for bit in bit_iter:
-            if bit:
-                node = node.get_right()
-            else:
-                node = node.get_left()
+            pass
         return node
 
     def is_leaf(self) -> bool:
